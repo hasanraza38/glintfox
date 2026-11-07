@@ -108,7 +108,7 @@ export default function BlogPage() {
                       <div className="w-full aspect-[16/10] rounded-2xl overflow-hidden bg-neutral-50 border border-black/5 relative mb-6">
                         <Image
                           src={post.coverImage}
-                          alt={post.title}
+                          alt={post.coverImageAlt || post.title}
                           fill
                           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                           className="object-cover transition-transform duration-700 group-hover:scale-105"

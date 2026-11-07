@@ -9,10 +9,13 @@ export const SITE_URL = (
 export interface BlogFrontmatter {
   title: string;
   seoTitle?: string;
+  ogTitle?: string;
+  ogDescription?: string;
   slug: string;
   description: string;
   excerpt: string;
   coverImage: string;
+  coverImageAlt?: string;
   author: string;
   category: string;
   publishedAt: string;
@@ -20,7 +23,9 @@ export interface BlogFrontmatter {
   published: boolean;
   featured: boolean;
   readTime: string;
+  primaryKeyword?: string;
   keywords: string[];
+  tags?: string[];
 }
 
 export interface Blog extends BlogFrontmatter {
@@ -107,6 +112,12 @@ function parseBlogFile(filePath: string, fallbackSlug: string): Blog | null {
           .map((kw) => kw.trim())
       : [];
 
+    const tags = Array.isArray(data.tags)
+      ? data.tags
+          .filter((tag): tag is string => isNonEmptyString(tag))
+          .map((tag) => tag.trim())
+      : undefined;
+
     const readTime = isNonEmptyString(data.readTime)
       ? data.readTime.trim()
       : estimateReadTime(content);
@@ -114,10 +125,17 @@ function parseBlogFile(filePath: string, fallbackSlug: string): Blog | null {
     return {
       title: data.title.trim(),
       seoTitle: isNonEmptyString(data.seoTitle) ? data.seoTitle.trim() : undefined,
+      ogTitle: isNonEmptyString(data.ogTitle) ? data.ogTitle.trim() : undefined,
+      ogDescription: isNonEmptyString(data.ogDescription)
+        ? data.ogDescription.trim()
+        : undefined,
       slug: safeSlug,
       description: data.description.trim(),
       excerpt: data.excerpt.trim(),
       coverImage: data.coverImage.trim(),
+      coverImageAlt: isNonEmptyString(data.coverImageAlt)
+        ? data.coverImageAlt.trim()
+        : undefined,
       author: data.author.trim(),
       category: data.category.trim(),
       publishedAt: data.publishedAt.trim(),
@@ -125,7 +143,11 @@ function parseBlogFile(filePath: string, fallbackSlug: string): Blog | null {
       published: Boolean(data.published),
       featured: Boolean(data.featured),
       readTime,
+      primaryKeyword: isNonEmptyString(data.primaryKeyword)
+        ? data.primaryKeyword.trim()
+        : undefined,
       keywords,
+      tags,
       content: content.trim(),
     };
   } catch (error) {

@@ -46,6 +46,9 @@ export async function generateMetadata({
 
   const seoTitle = blog.seoTitle || blog.title;
   const seoDescription = blog.description || blog.excerpt;
+  const ogTitle = blog.ogTitle || seoTitle;
+  const ogDescription = blog.ogDescription || seoDescription;
+  const imageAlt = blog.coverImageAlt || blog.title;
   const canonicalUrl = `${SITE_URL}/blog/${blog.slug}`;
   const ogImageUrl = blog.coverImage.startsWith("http")
     ? blog.coverImage
@@ -62,8 +65,8 @@ export async function generateMetadata({
       follow: true,
     },
     openGraph: {
-      title: seoTitle,
-      description: seoDescription,
+      title: ogTitle,
+      description: ogDescription,
       url: canonicalUrl,
       siteName: "GlintFox",
       type: "article",
@@ -71,19 +74,20 @@ export async function generateMetadata({
       modifiedTime: new Date(blog.updatedAt || blog.publishedAt).toISOString(),
       authors: [blog.author],
       section: blog.category,
+      tags: blog.tags,
       images: [
         {
           url: ogImageUrl,
           width: 1200,
           height: 630,
-          alt: blog.title,
+          alt: imageAlt,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: seoTitle,
-      description: seoDescription,
+      title: ogTitle,
+      description: ogDescription,
       images: [ogImageUrl],
     },
   };
@@ -195,7 +199,7 @@ export default async function SingleBlogPage({ params }: SingleBlogPageProps) {
           <div className="w-full aspect-video md:aspect-[21/9] rounded-3xl overflow-hidden bg-neutral-100 border border-black/5 relative mb-16 md:mb-24 shadow-sm">
             <Image
               src={post.coverImage}
-              alt={post.title}
+              alt={post.coverImageAlt || post.title}
               fill
               priority
               sizes="(max-width: 1280px) 100vw, 1280px"
@@ -218,6 +222,23 @@ export default async function SingleBlogPage({ params }: SingleBlogPageProps) {
                 />
               </div>
             </BlogContentReveal>
+
+            {post.tags && post.tags.length > 0 && (
+              <div className="mt-14 pt-8 border-t border-[#0a0a0a]/10 flex items-center gap-2 flex-wrap">
+                <span className="text-xs font-mono uppercase tracking-wider text-[#0a0a0a]/50 mr-2">
+                  Tags:
+                </span>
+                {post.tags.map((tag) => (
+                  <Badge
+                    key={tag}
+                    variant="outline"
+                    className="border-black/10 text-[#0a0a0a]/70 font-mono tracking-wider text-[10px] uppercase px-3 py-1 bg-white"
+                  >
+                    {tag}
+                  </Badge>
+                ))}
+              </div>
+            )}
           </article>
 
           {/* Related Posts Section */}
