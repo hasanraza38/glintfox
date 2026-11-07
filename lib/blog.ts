@@ -1,5 +1,8 @@
-import fs from 'fs';
-import path from 'path';
+import {
+  getPublishedBlogs,
+  getBlogBySlug,
+  type Blog,
+} from "@/lib/blogs";
 
 export interface BlogPost {
   slug: string;
@@ -12,19 +15,24 @@ export interface BlogPost {
   content: string;
 }
 
-const dataFilePath = path.join(process.cwd(), 'lib', 'blogData.json');
+function mapBlogToLegacyPost(blog: Blog): BlogPost {
+  return {
+    slug: blog.slug,
+    title: blog.title,
+    excerpt: blog.excerpt,
+    image: blog.coverImage,
+    date: blog.publishedAt,
+    category: blog.category,
+    author: blog.author,
+    content: blog.content,
+  };
+}
 
 export function getAllPosts(): BlogPost[] {
-  try {
-    const jsonData = fs.readFileSync(dataFilePath, 'utf8');
-    return JSON.parse(jsonData) as BlogPost[];
-  } catch (error) {
-    console.error('Error reading blog data:', error);
-    return [];
-  }
+  return getPublishedBlogs().map(mapBlogToLegacyPost);
 }
 
 export function getPostBySlug(slug: string): BlogPost | undefined {
-  const posts = getAllPosts();
-  return posts.find((post) => post.slug === slug);
+  const blog = getBlogBySlug(slug);
+  return blog ? mapBlogToLegacyPost(blog) : undefined;
 }

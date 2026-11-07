@@ -6,6 +6,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
+import { SITE_URL } from "@/lib/blogs";
 
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
@@ -20,6 +21,7 @@ const oswald = Oswald({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "GlintFox | Digital Marketing Agency in Karachi, Pakistan",
   description:
     "GlintFox is one team for SEO, paid ads, web, branding and cinematic video in Karachi. Get a free growth audit and see where to start.",

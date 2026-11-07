@@ -1,37 +1,146 @@
-import React from "react"
-import Link from "next/link"
-import { notFound } from "next/navigation"
-import ReactMarkdown from "react-markdown"
-import remarkGfm from "remark-gfm"
-import { ArrowLeft, Calendar, User, Tag, ArrowRight } from "lucide-react"
-import { getPostBySlug, getAllPosts } from "@/lib/blog"
-import * as motion from "framer-motion/client"
-import { Badge } from "@/components/ui/badge"
-import BlogContentReveal from "@/components/BlogContentReveal"
+import React from "react";
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { MDXRemote } from "next-mdx-remote/rsc";
+import remarkGfm from "remark-gfm";
+import { ArrowLeft, Calendar, Clock, User, Tag, ArrowRight } from "lucide-react";
+import * as motion from "framer-motion/client";
+import { Badge } from "@/components/ui/badge";
+import BlogContentReveal from "@/components/BlogContentReveal";
+import { mdxComponents } from "@/components/blog/mdx-components";
+import {
+  getBlogBySlug,
+  getPublishedBlogs,
+  getRelatedBlogs,
+  SITE_URL,
+} from "@/lib/blogs";
 
 interface SingleBlogPageProps {
-  params: Promise<{ slug: string }>
+  params: Promise<{ slug: string }>;
+}
+
+export async function generateStaticParams() {
+  const blogs = getPublishedBlogs();
+  return blogs.map((blog) => ({
+    slug: blog.slug,
+  }));
+}
+
+export async function generateMetadata({
+  params,
+}: SingleBlogPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const blog = getBlogBySlug(slug, { includeUnpublished: true });
+
+  if (!blog || !blog.published) {
+    return {
+      title: "Article Not Found | GlintFox",
+      robots: {
+        index: false,
+        follow: false,
+      },
+    };
+  }
+
+  const seoTitle = blog.seoTitle || blog.title;
+  const seoDescription = blog.description || blog.excerpt;
+  const canonicalUrl = `${SITE_URL}/blog/${blog.slug}`;
+  const ogImageUrl = blog.coverImage.startsWith("http")
+    ? blog.coverImage
+    : `${SITE_URL}${blog.coverImage}`;
+
+  return {
+    title: seoTitle,
+    description: seoDescription,
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    robots: {
+      index: true,
+      follow: true,
+    },
+    openGraph: {
+      title: seoTitle,
+      description: seoDescription,
+      url: canonicalUrl,
+      siteName: "GlintFox",
+      type: "article",
+      publishedTime: new Date(blog.publishedAt).toISOString(),
+      modifiedTime: new Date(blog.updatedAt || blog.publishedAt).toISOString(),
+      authors: [blog.author],
+      section: blog.category,
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: blog.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seoTitle,
+      description: seoDescription,
+      images: [ogImageUrl],
+    },
+  };
 }
 
 export default async function SingleBlogPage({ params }: SingleBlogPageProps) {
-  const { slug } = await params
-  const post = getPostBySlug(slug)
+  const { slug } = await params;
+  const post = getBlogBySlug(slug);
 
   if (!post) {
-    notFound()
+    notFound();
   }
 
-  const allPosts = getAllPosts()
-  const relatedPosts = allPosts.filter((p) => p.slug !== slug).slice(0, 3)
+  const relatedPosts = getRelatedBlogs(post.slug, post.category, 3);
+  const canonicalUrl = `${SITE_URL}/blog/${post.slug}`;
+  const fullImageUrl = post.coverImage.startsWith("http")
+    ? post.coverImage
+    : `${SITE_URL}${post.coverImage}`;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.description || post.excerpt,
+    image: [fullImageUrl],
+    datePublished: new Date(post.publishedAt).toISOString(),
+    dateModified: new Date(post.updatedAt || post.publishedAt).toISOString(),
+    author: {
+      "@type": "Organization",
+      name: post.author,
+      url: SITE_URL,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "GlintFox",
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/logoblack.png`,
+      },
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": canonicalUrl,
+    },
+  };
+
+  const safeJsonLd = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
 
   return (
     <div className="relative min-h-screen w-full flex flex-col bg-[#FAF9F6] selection:bg-[#E38900]/30 selection:text-[#0A0A0A] overflow-x-clip">
+      <script type="application/ld+json">{safeJsonLd}</script>
+
       {/* Background Subtle Cyber grid */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#0a0a0a03_1px,transparent_1px),linear-gradient(to_bottom,#0a0a0a03_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none z-0" />
 
       <main className="flex-grow pt-28 md:pt-36 pb-24 md:pb-36 relative z-10 px-6">
         <div className="max-w-7xl mx-auto">
-
           {/* Back Button */}
           <div className="mb-8 md:mb-12">
             <Link
@@ -44,7 +153,7 @@ export default async function SingleBlogPage({ params }: SingleBlogPageProps) {
           </div>
 
           {/* Header Section */}
-          <div className="flex flex-col mb-12 md:mb-20">
+          <header className="flex flex-col mb-12 md:mb-16">
             <div className="flex items-center gap-4 mb-6 flex-wrap">
               <Badge
                 variant="outline"
@@ -53,11 +162,21 @@ export default async function SingleBlogPage({ params }: SingleBlogPageProps) {
                 <Tag className="w-3.5 h-3.5" />
                 {post.category}
               </Badge>
-              <span className="text-[11px] text-[#0a0a0a]/50 font-mono tracking-wider uppercase flex items-center gap-1.5">
+              <span className="text-[11px] text-[#0a0a0a]/55 font-mono tracking-wider uppercase flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5" />
-                {new Date(post.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+                <time dateTime={post.publishedAt}>
+                  {new Date(post.publishedAt).toLocaleDateString("en-US", {
+                    month: "long",
+                    day: "numeric",
+                    year: "numeric",
+                  })}
+                </time>
               </span>
-              <span className="text-[11px] text-[#0a0a0a]/50 font-mono tracking-wider uppercase flex items-center gap-1.5">
+              <span className="text-[11px] text-[#0a0a0a]/55 font-mono tracking-wider uppercase flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5" />
+                {post.readTime}
+              </span>
+              <span className="text-[11px] text-[#0a0a0a]/55 font-mono tracking-wider uppercase flex items-center gap-1.5">
                 <User className="w-3.5 h-3.5" />
                 {post.author}
               </span>
@@ -70,36 +189,51 @@ export default async function SingleBlogPage({ params }: SingleBlogPageProps) {
             <p className="text-lg md:text-xl text-[#0a0a0a]/70 font-sans font-medium max-w-3xl leading-relaxed">
               {post.excerpt}
             </p>
-          </div>
+          </header>
 
           {/* Featured Image */}
           <div className="w-full aspect-video md:aspect-[21/9] rounded-3xl overflow-hidden bg-neutral-100 border border-black/5 relative mb-16 md:mb-24 shadow-sm">
-            <img
-              src={post.image}
+            <Image
+              src={post.coverImage}
               alt={post.title}
-              className="w-full h-full object-cover"
+              fill
+              priority
+              sizes="(max-width: 1280px) 100vw, 1280px"
+              className="object-cover"
             />
           </div>
 
           {/* Content Area */}
-          <div className="max-w-3xl mx-auto mb-24 md:mb-32">
+          <article className="max-w-3xl mx-auto mb-24 md:mb-32">
             <BlogContentReveal>
-              <div className="prose prose-neutral prose-lg prose-headings:font-display prose-headings:font-black prose-headings:uppercase prose-headings:tracking-wide prose-h2:text-3xl prose-h3:text-2xl prose-a:text-[#E38900] hover:prose-a:text-[#0089b5] prose-img:rounded-2xl max-w-none">
-                <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                  {post.content}
-                </ReactMarkdown>
+              <div className="prose prose-neutral prose-lg max-w-none">
+                <MDXRemote
+                  source={post.content}
+                  components={mdxComponents}
+                  options={{
+                    mdxOptions: {
+                      remarkPlugins: [remarkGfm],
+                    },
+                  }}
+                />
               </div>
             </BlogContentReveal>
-          </div>
+          </article>
 
           {/* Related Posts Section */}
           {relatedPosts.length > 0 && (
-            <div className="border-t border-[#0a0a0a]/10 pt-16 md:pt-24">
+            <section
+              aria-labelledby="related-articles-heading"
+              className="border-t border-[#0a0a0a]/10 pt-16 md:pt-24"
+            >
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
                 <div>
-                  <h3 className="text-3xl md:text-4xl font-black uppercase tracking-tight text-[#0A0A0A] font-anton">
+                  <h2
+                    id="related-articles-heading"
+                    className="text-3xl md:text-4xl font-black uppercase tracking-tight text-[#0A0A0A] font-anton"
+                  >
                     More <span className="text-[#E38900]">Insights</span>
-                  </h3>
+                  </h2>
                   <p className="mt-2 text-sm text-[#0a0a0a]/60 font-sans font-semibold">
                     Continue reading our latest publications.
                   </p>
@@ -115,7 +249,11 @@ export default async function SingleBlogPage({ params }: SingleBlogPageProps) {
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6">
                 {relatedPosts.map((relatedPost) => (
-                  <Link key={relatedPost.slug} href={`/blog/${relatedPost.slug}`} className="group flex">
+                  <Link
+                    key={relatedPost.slug}
+                    href={`/blog/${relatedPost.slug}`}
+                    className="group flex"
+                  >
                     <motion.div
                       whileHover={{
                         y: -8,
@@ -127,17 +265,31 @@ export default async function SingleBlogPage({ params }: SingleBlogPageProps) {
                       <div>
                         {/* Image Frame */}
                         <div className="w-full aspect-[16/10] rounded-2xl overflow-hidden bg-neutral-50 border border-black/5 relative mb-6">
-                          <img
-                            src={relatedPost.image}
+                          <Image
+                            src={relatedPost.coverImage}
                             alt={relatedPost.title}
-                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            fill
+                            sizes="(max-width: 768px) 100vw, 33vw"
+                            className="object-cover transition-transform duration-700 group-hover:scale-105"
                           />
                         </div>
 
+                        <div className="flex items-center gap-2 mb-3">
+                          <Badge
+                            variant="outline"
+                            className="border-black/5 text-[#0a0a0a]/55 font-mono tracking-wider text-[9px] uppercase px-2 py-0.5 bg-neutral-50/50"
+                          >
+                            {relatedPost.category}
+                          </Badge>
+                          <span className="text-[10px] text-[#0a0a0a]/45 font-mono uppercase">
+                            {relatedPost.readTime}
+                          </span>
+                        </div>
+
                         {/* Title & Excerpt */}
-                        <h4 className="font-display font-black text-lg uppercase tracking-wide text-[#0A0A0A] group-hover:text-[#E38900] transition-colors duration-300 mb-2 leading-snug">
+                        <h3 className="font-display font-black text-lg uppercase tracking-wide text-[#0A0A0A] group-hover:text-[#E38900] transition-colors duration-300 mb-2 leading-snug">
                           {relatedPost.title}
-                        </h4>
+                        </h3>
                         <p className="text-[#0a0a0a]/65 text-xs font-sans leading-relaxed font-medium mb-6 line-clamp-2">
                           {relatedPost.excerpt}
                         </p>
@@ -148,9 +300,7 @@ export default async function SingleBlogPage({ params }: SingleBlogPageProps) {
                         <span className="text-[10px] font-bold tracking-widest text-[#0a0a0a]/40 group-hover:text-[#E38900] transition-colors uppercase">
                           Read Article
                         </span>
-                        <motion.div
-                          className="w-8 h-8 rounded-full border border-black/5 flex items-center justify-center bg-neutral-50 group-hover:bg-[#E38900] group-hover:border-[#E38900] transition-all duration-300"
-                        >
+                        <motion.div className="w-8 h-8 rounded-full border border-black/5 flex items-center justify-center bg-neutral-50 group-hover:bg-[#E38900] group-hover:border-[#E38900] transition-all duration-300">
                           <ArrowRight className="w-4 h-4 text-[#0a0a0a]/60 group-hover:text-white transition-colors" />
                         </motion.div>
                       </div>
@@ -158,11 +308,10 @@ export default async function SingleBlogPage({ params }: SingleBlogPageProps) {
                   </Link>
                 ))}
               </div>
-            </div>
+            </section>
           )}
-
         </div>
       </main>
     </div>
-  )
+  );
 }
