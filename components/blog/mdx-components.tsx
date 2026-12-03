@@ -2,6 +2,20 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { MDXComponents } from "mdx/types";
+import { slugifyHeading } from "@/lib/heading-utils";
+
+function extractTextFromNode(node: React.ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") {
+    return String(node);
+  }
+  if (Array.isArray(node)) {
+    return node.map(extractTextFromNode).join("");
+  }
+  if (React.isValidElement<{ children?: React.ReactNode }>(node)) {
+    return extractTextFromNode(node.props.children);
+  }
+  return "";
+}
 
 export const mdxComponents: MDXComponents = {
   h1: ({ children, ...props }) => (
@@ -12,22 +26,32 @@ export const mdxComponents: MDXComponents = {
       {children}
     </h1>
   ),
-  h2: ({ children, ...props }) => (
-    <h2
-      className="font-display font-black text-2xl sm:text-3xl md:text-[2rem] uppercase tracking-wide text-[#0A0A0A] mt-12 mb-5 pb-3 border-b border-[#0A0A0A]/10 leading-snug"
-      {...props}
-    >
-      {children}
-    </h2>
-  ),
-  h3: ({ children, ...props }) => (
-    <h3
-      className="font-display font-bold text-xl sm:text-2xl uppercase tracking-wide text-[#0A0A0A] mt-9 mb-4 leading-snug"
-      {...props}
-    >
-      {children}
-    </h3>
-  ),
+  h2: ({ children, id, ...props }) => {
+    const headingText = extractTextFromNode(children);
+    const headingId = id || slugifyHeading(headingText);
+    return (
+      <h2
+        id={headingId}
+        className="scroll-mt-32 font-display font-black text-2xl sm:text-3xl md:text-[2rem] uppercase tracking-wide text-[#0A0A0A] mt-14 mb-5 pb-3 border-b border-[#0A0A0A]/10 leading-snug"
+        {...props}
+      >
+        {children}
+      </h2>
+    );
+  },
+  h3: ({ children, id, ...props }) => {
+    const headingText = extractTextFromNode(children);
+    const headingId = id || slugifyHeading(headingText);
+    return (
+      <h3
+        id={headingId}
+        className="scroll-mt-28 font-display font-bold text-xl sm:text-2xl uppercase tracking-wide text-[#0A0A0A] mt-9 mb-4 leading-snug"
+        {...props}
+      >
+        {children}
+      </h3>
+    );
+  },
   h4: ({ children, ...props }) => (
     <h4
       className="font-display font-bold text-lg sm:text-xl uppercase tracking-wide text-[#0A0A0A] mt-7 mb-3 leading-snug"
@@ -108,7 +132,7 @@ export const mdxComponents: MDXComponents = {
           alt={alt || "Article illustration"}
           width={1200}
           height={675}
-          sizes="(max-width: 768px) 100vw, 768px"
+          sizes="(max-width: 768px) 100vw, 960px"
           className="h-auto w-full object-cover"
         />
         {alt && (
@@ -185,4 +209,3 @@ export const mdxComponents: MDXComponents = {
     </pre>
   ),
 };
-
