@@ -183,10 +183,10 @@ export default function CinematographyClient() {
               LET'S COLLABORATE
             </Badge>
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase text-[#0a0a0a] tracking-tight leading-tight font-anton">
-              Ready to shoot something great?
+              Got a Story Worth Telling?
             </h2>
             <p className="mt-6 text-sm md:text-base text-[#0a0a0a]/60 font-sans max-w-xl font-semibold leading-relaxed">
-              Let's talk about your next brand film. Partner with our elite cinematography division and command industry attention.
+              Bring your next campaign, product, or brand story to the screen. Let's turn your vision into a cinematic production that captures attention, sparks interest, and leaves a lasting impression.
             </p>
             <div className="mt-10">
               <Button

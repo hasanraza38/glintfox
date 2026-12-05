@@ -8,21 +8,21 @@ import { ArrowRight, Check, Eye, PenTool, LayoutTemplate, Briefcase, Award } fro
 
 const BRAND_WORK = [
   {
-    title: "Nova Retail Group",
-    scope: "Visual System, Packaging, Story",
-    desc: "A complete overhaul of Nova's premium retail identity, featuring dynamic typographic lockups, sustainable high-end packaging designs, and a cohesive tone-of-voice manual.",
+    title: "Brand Strategy",
+    scope: "Purpose, positioning and personality",
+    desc: "Where ideas, research and creative direction come together to establish a clear brand vision and define the thinking behind the identity.",
     image: "/Brand_strategy.jpeg"
-  },
+  }, 
   {
-    title: "Apex Ventures",
-    scope: "Brand Architecture & Web Assets",
-    desc: "Designed an authoritative visual framework for a modern venture firm. Included custom logomarks, stationery layouts, and interactive brand presentation slide decks.",
+    title: "Visual Identity",
+    scope: "Logos, typography and visual language",
+    desc: "Distinctive visual systems that give a brand its own personality, shaping the face and visual language of its identity.",
     image: "/visual_identity.jpeg"
   },
   {
-    title: "Signature Stays",
-    scope: "Identity, Signage, Spatial Design",
-    desc: "High-end brand implementation for a boutique luxury resort brand. Standardized signature logos, custom metal signage templates, and room visual collateral.",
+    title: "Brand Experience",
+    scope: "Packaging, digital and brand applications",
+    desc: "Taking the identity beyond the logo and into every brand interaction, bringing it to life across packaging, digital platforms, and brand applications.",
     image: "/brand_experience.jpeg"
   }
 ]
@@ -31,22 +31,22 @@ const BREAKDOWN_ITEMS = [
   {
     id: "strategy",
     title: "Brand Strategy & Positioning",
-    desc: "We analyze your competitive landscape, define your target personas, and establish your brand voice. This creates an unshakeable narrative baseline before design begins."
+    desc: "Understand the brand's purpose, audience, market, competitors, and positioning. Establish a clear strategic foundation that defines what the business stands for and why customers should choose it."
   },
   {
     id: "identity",
-    title: "Visual Identity Systems",
-    desc: "Bespoke wordmarks, primary logomarks, curated typographic families, and harmonious color palettes designed to build recognition across digital, print, and physical mediums."
+    title: "Brand Personality & Direction",
+    desc: "Define the brand's character, values, voice, and creative direction. Establish a distinctive personality that shapes how the brand communicates, connects with its audience, and expresses itself."
   },
   {
     id: "collateral",
-    title: "Brand Collateral & Rollouts",
-    desc: "Deploying your design system across operational touchpoints: stationery, high-end packaging, marketing templates, slide decks, and corporate document architectures."
+    title: "Visual Identity Systems",
+    desc: "Develop a cohesive visual language through logos, typography, colours, graphic elements, and imagery. Create a recognizable identity that communicates the brand's character across every visual touchpoint."
   },
   {
     id: "guidelines",
-    title: "Digital Brand Guidelines",
-    desc: "A living, accessible web-based brand bible detailing rules for spacing, contrast, typography usage, and code-based logo implementations for developers."
+    title: "Brand Applications & Guidelines",
+    desc: "Bring the identity into everyday use through packaging, stationery, digital assets, and marketing materials. Establish clear guidelines to maintain visual consistency across all brand communications."
   }
 ]
 
@@ -68,12 +68,12 @@ export default function BrandDesignPage() {
               <h1 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight leading-none text-[#0A0A0A]">
                 Create Identity. <br />
                 <span className="text-transparent" style={{ WebkitTextStroke: "1px #0A0A0A" }}>
-                  Rule Visuals.
+                  Define Difference.
                 </span>
               </h1>
 
               <p className="mt-6 text-sm md:text-base text-[#0A0A0A]/70 leading-relaxed font-sans font-semibold max-w-sm">
-                We design premium visual identity systems that translate business strategies into memorable visual legacies. No templates, no shortcuts. Just pure strategic art direction.
+               We transform business ideas into distinctive brands through strategic thinking, original creative direction, and purposeful design. Every identity is built to express its own character and stand apart.
               </p>
 
               <div className="mt-8">
@@ -208,15 +208,15 @@ export default function BrandDesignPage() {
         {/* CTA Minimal Typography Block */}
         <section className="relative w-full py-28 md:py-40 bg-[#FAF9F6] border-t border-black/5 text-center px-6">
           <div className="max-w-4xl mx-auto flex flex-col items-center">
-            <Badge variant="outline" className="mb-6 border-black/10 text-neutral-600">Let's Design</Badge>
+            <Badge variant="outline" className="mb-6 border-black/10 text-neutral-600">LET'S CREATE SOMETHING DISTINCTIVE</Badge>
             <h2 className="text-5xl sm:text-6xl md:text-8xl font-black uppercase text-[#0A0A0A] tracking-tighter leading-none">
-              SHAPE YOUR BRAND <br />
-              <span className="text-transparent" style={{ WebkitTextStroke: "1px #0A0A0A" }}>
+              Ready to Be Recognized? 
+              {/* <span className="text-transparent" style={{ WebkitTextStroke: "1px #0A0A0A" }}>
                 LEGACY TODAY.
-              </span>
+              </span> */}
             </h2>
             <p className="mt-8 text-sm md:text-base text-[#0A0A0A]/60 font-sans max-w-md font-semibold leading-relaxed">
-              Partner with our award-winning identity unit. We design modern brand identities built to dominate tomorrow's markets.
+              Your brand deserves an identity that feels original, communicates with purpose, and stands apart. Let’s build a visual presence that people remember.
             </p>
             <div className="mt-12">
               <Button
@@ -224,7 +224,7 @@ export default function BrandDesignPage() {
                 className="bg-[#0A0A0A] text-white border-black hover:bg-transparent hover:text-[#0A0A0A]"
                 onClick={() => window.location.href = "/contact"}
               >
-                Launch Brand Discovery <ArrowRight className="w-4 h-4" />
+                Let's Talk <ArrowRight className="w-4 h-4" />
               </Button>
             </div>
           </div>

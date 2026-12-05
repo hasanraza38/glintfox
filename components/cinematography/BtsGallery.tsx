@@ -66,7 +66,7 @@ export default function BtsGallery() {
             variant="dark"
             className="mb-6 border-neutral-800 bg-neutral-900 text-white font-mono tracking-widest text-[10px] uppercase"
           >
-            BEHIND THE LENS
+            BEHIND THE SCENES
           </Badge>
           <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-white leading-tight font-anton max-w-2xl">
             PRODUCTION ENVIRONMENT

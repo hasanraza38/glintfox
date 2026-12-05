@@ -9,20 +9,20 @@ gsap.registerPlugin(ScrollTrigger)
 
 const STEPS = [
   {
-    title: "Brief & Concept",
-    desc: "We define the narrative arc, visual tone, and creative objectives based on your brand goals. This is where we build the core story structure.",
+    title: "Building the Narrative",
+    desc: "Every production begins with a clear direction. We develop the storyline, define the visual style, and establish creative objectives to shape a focused cinematic experience.",
   },
   {
-    title: "Pre-Production Planning",
-    desc: "Scripting, detailed storyboarding, location scouting, talent casting, scheduling, and engineering the camera/stabilization equipment setups.",
+    title: "Preparing the Shoot",
+    desc: "We bring the production plan together through detailed storyboarding, location scouting, talent coordination, shooting schedules, and camera and stabilization equipment planning.",
   },
   {
     title: "Shoot Day",
-    desc: "High-end commercial execution on set. Using elite camera packages, custom camera movement systems, and tailored cinema lighting direction.",
+    desc: "From precise camera operation to dynamic tracking shots and controlled lighting setups, every scene is filmed with technical expertise and a clear cinematic direction.",
   },
   {
     title: "Edit & Delivery",
-    desc: "Bespoke color grading, precise editing pacing, professional sound design, motion graphics integration, and multi-platform exports in 4K & 6K.",
+    desc: "We refine every frame through precise editing, custom color grading, professional sound design, and motion graphics, delivering polished 4K and 6K films for multiple platforms.",
   },
 ]
 

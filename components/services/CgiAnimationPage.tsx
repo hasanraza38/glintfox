@@ -14,7 +14,7 @@ const ALTERNATING_PANELS = [
   {
     title: "Simulated Physics & Fluid Dynamics",
     tag: "SIMULATION",
-    desc: "From high-velocity liquids to crumbling physical objects, we simulate complex real-world forces to create jaw-dropping CGI assets.",
+    desc: "Liquids in motion, objects colliding, structures falling apart. We create complex physical interactions with carefully controlled simulations, turning intricate movements into realistic, visually striking CGI.",
     image: "",
     video: "/cgi-2.mp4",
     color: "from-fuchsia-500 to-purple-700"
@@ -22,7 +22,7 @@ const ALTERNATING_PANELS = [
   {
     title: "Photorealistic 3D Product Renders",
     tag: "RENDERING",
-    desc: "Showcase your hardware or luxury goods with industrial-grade micro-textures, ray-traced reflections, and flawless studio lighting presets.",
+    desc: "Transform product concepts into photorealistic CGI visuals with detailed 3D modelling, lifelike textures, realistic reflections, and cinematic lighting that makes every design stand out.",
     image: "",
     video: "/cgi-3.mp4",
     color: "from-pink-500 to-rose-700"
@@ -30,7 +30,7 @@ const ALTERNATING_PANELS = [
   {
     title: "Character Design & Organic Motion",
     tag: "CHARACTER",
-    desc: "Custom organic modeling, skeletal rigging, and high-fidelity keyframe animation that breathes personality into digital protagonists.",
+    desc: "From detailed 3D sculpting and character modelling to advanced rigging and expressive animation, every element is crafted to create distinctive characters with believable movement.",
     image: "",
     video: "/cgi-4.mp4",
     color: "from-purple-500 to-indigo-700"

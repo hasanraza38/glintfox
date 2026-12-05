@@ -9,35 +9,35 @@ import { Newspaper, Send, Users, ShieldAlert, Award, FileText, CheckCircle, Arro
 const TABS = [
   {
     id: "digital-pr",
-    title: "Talent Representation",
-    desc: "We secure high-profile features in top fashion and entertainment publications, ensuring actors, actresses, and models stay relevant in a fast-paced industry.",
+    title: "Media Relations ",
+    desc: "Build relationships with journalists, editors, and relevant media outlets through targeted outreach, thoughtful pitching, and consistent communication that connects your story with the right publications and audiences.",
     icon: Users
   },
   {
     id: "media",
-    title: "Red Carpet & Media",
-    desc: "From film premieres to international fashion weeks, we manage red carpet presence, press junkets, and exclusive interviews with tier-1 celebrity media.",
+    title: "Press Coverage",
+    desc: "Secure meaningful press coverage through compelling story development, tailored media pitches, and publication opportunities that increase visibility, communicate key messages, and strengthen public recognition across relevant industry channels and platforms.",
     icon: Camera
   },
   {
     id: "leadership",
-    title: "Brand Endorsements",
-    desc: "We align talent with luxury houses and lifestyle brands, brokering lucrative endorsement deals and curating a premium public image.",
+    title: "Reputation Management",
+    desc: "Shape and protect public perception through consistent messaging, reputation monitoring, thoughtful communication, and proactive response planning that helps maintain trust during both everyday interactions and challenging moments for your organization.",
     icon: Award
   },
   {
     id: "reputation",
-    title: "Crisis & Reputation",
-    desc: "Discreet and strategic narrative control. We protect public figures from tabloid fallout and manage how fans and studios perceive your personal brand.",
+    title: "PR Campaigns & Events",
+    desc: "Plan and coordinate focused PR campaigns, launches, and public events that bring brand stories to life, engage relevant audiences, and create timely opportunities for meaningful media attention and public engagement.",
     icon: ShieldAlert
   }
 ]
 
 const STEPS = [
-  { step: "01", title: "Image Architecture", desc: "Audit existing press coverage, define unique talent angles, and develop a comprehensive media strategy." },
-  { step: "02", name: "Industry Seeding", desc: "Targeted outreach to casting directors, fashion editors, and entertainment journalists." },
-  { step: "03", name: "Media Capture", desc: "Coordinating photoshoots, securing magazine covers, and managing live television appearances." },
-  { step: "04", name: "Brand Amplification", desc: "Leveraging press hits to secure long-term brand partnerships and elevate industry status." }
+  { step: "01", title: ". Research & Discovery", desc: "Understand the brand, audience, industry, reputation, and communication goals to identify opportunities." },
+  { step: "02", name: "Strategy & Planning", desc: "Define key messages, target publications, communication channels, and campaign direction around objectives." },
+  { step: "03", name: "Media Outreach", desc: "Connect with journalists, editors, and relevant publications through tailored pitches and communication." },
+  { step: "04", name: "Coverage & Monitoring", desc: "Track media placements, evaluate campaign performance, monitor public response, and identify opportunities." }
 ]
 
 export default function PrManagementPage() {
@@ -60,18 +60,18 @@ export default function PrManagementPage() {
             </div> */}
 
             <Badge variant="outline" className="mb-6 border-[#0A0A0A]/20 text-[#0A0A0A] bg-white/50 backdrop-blur-md">
-              Talent PR & Management
+              PR MANAGEMENT & MEDIA RELATIONS
             </Badge>
 
             <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black uppercase tracking-tight leading-none text-[#0A0A0A] font-anton max-w-6xl mix-blend-multiply">
-              Command <br />
+              Where Influence<br />
               <span className="text-transparent" style={{ WebkitTextStroke: "1px #0A0A0A" }}>
-                The Spotlight.
+                Meets Impact.
               </span>
             </h1>
 
             <p className="mt-8 text-sm md:text-lg text-[#0A0A0A]/70 leading-relaxed font-sans max-w-2xl font-semibold">
-              We engineer strategic media coverage, secure high-fashion editorials, and manage public reputations for elite actors, actresses, and models worldwide.
+              We turn brand stories into meaningful media opportunities, helping businesses and public figures strengthen their reputation, expand public visibility, and establish lasting industry credibility.
             </p>
 
             <div className="mt-10 flex flex-col md:flex-row items-center justify-center gap-4">
@@ -160,7 +160,7 @@ export default function PrManagementPage() {
             <div className="text-center mb-16 md:mb-24 flex flex-col items-center">
               <Badge variant="outline" className="mb-4 border-black/10 text-neutral-600">Roadmap</Badge>
               <h2 className="text-4xl md:text-5xl font-black uppercase text-[#0A0A0A] tracking-tight leading-tight">
-                Our Editorial Timeline
+                How we build influence
               </h2>
             </div>
 
@@ -212,13 +212,13 @@ export default function PrManagementPage() {
         <section className="relative w-full py-28 md:py-40 bg-[#FAF9F6] border-t border-black/5 text-center px-6">
           <div className="max-w-4xl mx-auto flex flex-col items-center">
             <h2 className="text-4xl sm:text-5xl md:text-7xl font-black uppercase text-[#0A0A0A] tracking-tight leading-none font-anton">
-              COMMAND THE NARRATIVE. <br />
+             Shape How the World  <br />
               <span className="text-transparent" style={{ WebkitTextStroke: "1px #0A0A0A" }}>
-                SECURE MATURITY.
+                Sees You.
               </span>
             </h2>
             <p className="mt-6 text-sm md:text-base text-[#0A0A0A]/60 font-sans max-w-md font-semibold leading-relaxed">
-              Don't leave your public image to chance. Let our elite talent management desk establish your star power.
+              Ready to strengthen your public image and expand your media presence? Let's create a PR strategy that builds credibility, earns meaningful attention, and connects your story with the right audience.
             </p>
             <div className="mt-10">
               <Button
@@ -226,7 +226,7 @@ export default function PrManagementPage() {
                 className="bg-[#0A0A0A] text-white border-black hover:bg-transparent hover:text-[#0A0A0A]"
                 onClick={() => window.location.href = "/contact"}
               >
-                Schedule Press Audit <ArrowRight className="w-4 h-4" />
+                Start Your PR Journey <ArrowRight className="w-4 h-4" />
               </Button>
             </div>
           </div>
