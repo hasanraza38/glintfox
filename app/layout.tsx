@@ -35,9 +35,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bricolage.variable} ${oswald.variable} h-full antialiased`}
+      className={`dark ${bricolage.variable} ${oswald.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#FAF9F6] text-[#0A0A0A] font-sans selection:bg-[#E38900]/30 selection:text-[#0A0A0A]">
+      <body className="min-h-full flex flex-col bg-background text-foreground font-sans selection:bg-[#E38900]/30 selection:text-foreground">
         <SmoothScroll />
         {/* <Navbar /> */}
         <Header/>

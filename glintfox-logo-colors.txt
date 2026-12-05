@@ -1,0 +1,8 @@
+Glintfox Logo - Brand Colors
+
+Primary blue: #012874
+Orange/gold: #E38900
+Cyan accent: #00A6E0
+
+Note: The logo artwork uses gradients, so its image contains many related shades.
+These are the solid brand colors defined by the site theme.

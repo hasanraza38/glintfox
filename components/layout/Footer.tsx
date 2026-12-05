@@ -67,7 +67,7 @@ export function Footer() {
             <div className="flex flex-col items-start">
               <Link href="/" className="inline-block" onClick={(e) => handleScrollTo(e, "/")}>
                 <Image
-                  src="/logoblack.png"
+                  src="/logo.png"
                   alt="GlintFox Logo"
                   width={150}
                   height={50}

@@ -151,7 +151,7 @@ export const Header = () => {
         ref={headerRef}
         className={cn(
           "fixed top-0 left-0 right-0 z-50 w-full bg-white/80 backdrop-blur-xl border-b border-[#0A0A0A]/10 transition-all duration-200 shadow-sm",
-          isScrolled ? " bg-[#ffffff38] " : "bg-white/80"
+          isScrolled ? " bg-[#100f0f]/80 " : "bg-white/80"
         )}
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12">
@@ -159,7 +159,7 @@ export const Header = () => {
             {/* Logo */}
             <Link href="/" className="flex items-center focus:outline-none">
               <Image
-                src="/logov2.png"
+                src="/logo-white.png"
                 alt="Glintfox Logo"
                 width={200}
                 height={130}

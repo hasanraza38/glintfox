@@ -221,7 +221,7 @@ export default function PerspectiveTunnelHero() {
                 <p className="text-xs font-mono uppercase tracking-wide text-neutral-500 mb-4 font-semibold">
                     Cinematic creative that actually converts 
                 </p>
-                <h1 className="text-5xl sm:text-7xl md:text-8xl font-bold tracking-tighter leading-[0.9] bg-gradient-to-b from-neutral-950 via-neutral-800 to-neutral-400 bg-clip-text text-transparent">
+                <h1 className="text-5xl sm:text-7xl md:text-8xl font-bold tracking-tighter leading-[0.9] bg-gradient-to-b from-neutral-50 via-neutral-300 to-neutral-400 bg-clip-text text-transparent">
                     CATALYZE
                     <br />
                     THE FUTURE.
